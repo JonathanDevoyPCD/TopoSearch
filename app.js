@@ -34,7 +34,6 @@ const layerSelect = document.querySelector("#map-layer");
 const sourceSelect = document.querySelector("#tile-source");
 const paperSelect = document.querySelector("#paper-size");
 const sheetIndexToggle = document.querySelector("#sheet-index");
-const coordinateOutput = document.querySelector("#coordinates");
 const selectedSheetElement = document.querySelector("#selected-sheet");
 const selectedSheetNameElement = document.querySelector("#selected-sheet-name");
 const printButton = document.querySelector("#print-map");
@@ -101,7 +100,6 @@ const satelliteLayer = L.tileLayer(`${SATELLITE_ROOT}/{z}/{x}/{y}.png`, {
 satelliteLayer.on("tileerror", () => {
   setStatus("Aerial imagery could not be loaded. Please try again later.", "error");
 });
-document.querySelector("#aerial-copyright-year").textContent = copyrightYear;
 
 let tileLayer;
 let sheetLayer;
@@ -574,10 +572,6 @@ document.querySelector("#focus-sheet").addEventListener("click", () => {
   if (target) {
     map.fitBounds(leafletBounds(frameGeometry(frameCenter, paperSelect.value).paper), { padding: [32, 32] });
   }
-});
-
-map.on("mousemove", (event) => {
-  coordinateOutput.value = `${event.latlng.lat.toFixed(5)}, ${event.latlng.lng.toFixed(5)}`;
 });
 
 function boundsForFeature(feature) {
