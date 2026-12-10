@@ -49,7 +49,7 @@ const printChoice = document.querySelector("#print-choice");
 const sidebarToggle = document.querySelector("#sidebar-toggle");
 const sidebarTools = document.querySelector("#sidebar-tools");
 
-sidebarToggle.addEventListener("click", () => {
+sidebarToggle?.addEventListener("click", () => {
   sidebarTools.hidden = !sidebarTools.hidden;
   sidebarToggle.setAttribute("aria-expanded", String(!sidebarTools.hidden));
   sidebarToggle.textContent = sidebarTools.hidden ? "Show tools" : "Hide tools";

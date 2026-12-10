@@ -210,10 +210,9 @@
       </header>
 
       <main class="mx-auto flex w-full flex-1 flex-col gap-4">
-        <section class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-stone-200" aria-label="Map controls">
-          <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar-tools">Hide tools</button>
+          <!-- <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar-tools">Hide tools</button> -->
           <div id="sidebar-tools">
-          <section class="sidebar-blend" aria-labelledby="map-blend-label">
+          <section id="map-blend-section" class="sidebar-blend rounded-xl bg-white p-4 shadow-sm ring-1 ring-stone-200" aria-labelledby="map-blend-label">
             <label id="map-blend-label" class="label" for="map-blend">Map blend</label>
             <input id="map-blend" class="w-full accent-emerald-700" type="range" min="0" max="100" value="0" aria-valuetext="100% topographic, 0% aerial imagery" aria-describedby="blend-description">
             <div id="blend-description" class="flex justify-between text-xs text-stone-500">
@@ -221,7 +220,7 @@
             </div>
             <p class="mt-1 text-xs text-stone-500">NGI aerial imagery; coverage and dates vary.</p>
           </section>
-          <section aria-labelledby="map-settings-toggle">
+          <section id="map-settings-section" class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-stone-200" aria-labelledby="map-settings-toggle">
           <details class="sidebar-section">
             <summary id="map-settings-toggle">Map settings</summary>
             <div class="sidebar-content">
@@ -252,7 +251,7 @@
             </div>
           </details>
           </section>
-          <section aria-labelledby="wayfinder-toggle">
+          <section id="wayfinder-section" class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-stone-200" aria-labelledby="wayfinder-toggle">
           <details id="wayfinder" class="sidebar-section">
             <summary id="wayfinder-toggle">WayFinder</summary>
             <div id="wayfinder-panel" class="sidebar-content">
@@ -359,7 +358,7 @@
             </div>
           </details>
           </section>
-          <section aria-labelledby="print-download-toggle">
+          <section id="print-download-section" class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-stone-200" aria-labelledby="print-download-toggle">
           <details class="sidebar-section">
             <summary id="print-download-toggle">Print and download</summary>
             <div class="sidebar-content">
@@ -383,10 +382,9 @@
             <p class="mt-3 text-xs text-stone-500">PDFs are 1:50 000 at the frame centre when printed at actual size; scale varies slightly across the map. The inner outline is the printed map and the shaded border holds page details. Original race-map TIF files have separate print settings.</p>
             </div>
           </details>
-          </section>
           <p id="map-status" class="mt-3 text-sm text-stone-600 data-[state=error]:text-red-700" role="status" aria-live="polite">Loading map sheets…</p>
+          </section>
           </div>
-        </section>
 
         <div class="map-shell overflow-hidden">
           <div id="map" aria-label="Interactive topographic map"></div>
