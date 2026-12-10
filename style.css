@@ -113,18 +113,25 @@
 
 .sidebar-blend {
   position: sticky;
-  top: -1rem;
+  top: 1.25rem;
   z-index: 1;
-  padding: 1rem 0 8px;
-  margin-top: -1rem;
+  padding: 8px 0;
   background: white;
 }
 
 .sidebar-toggle {
-  margin-top: 4px;
+  position: sticky;
+  top: -1rem;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  margin-top: -1rem;
+  padding: 1rem 0 4px;
+  background: white;
   color: #047857;
   font-size: 12px;
   font-weight: 700;
+  text-align: left;
 }
 
 .sidebar-section {
