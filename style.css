@@ -164,6 +164,47 @@
   outline-offset: 2px;
 }
 
+#app-view .leaflet-control-zoom {
+  display: flex;
+  position: absolute;
+  top: 72px;
+  right: 0;
+  z-index: 1100;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+}
+
+#app-view .leaflet-control-zoom a {
+  display: flex;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  padding: 10px;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.75rem;
+  background: black;
+  color: white;
+}
+
+#app-view .leaflet-control-zoom a:hover {
+  background: #292524;
+}
+
+#app-view .leaflet-control-zoom a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+
+#app-view .leaflet-control-zoom a.leaflet-disabled {
+  background: black;
+  color: #78716c;
+}
+
 .sidebar-content {
   display: grid;
   gap: 10px;

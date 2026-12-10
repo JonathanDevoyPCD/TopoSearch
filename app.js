@@ -70,8 +70,10 @@ const map = L.map("map", {
   zoom: INITIAL_ZOOM,
   minZoom: 3,
   maxZoom: 20,
-  zoomControl: true
+  zoomControl: false
 });
+const zoomControl = L.control.zoom({ position: "topright" }).addTo(map);
+document.querySelector("#app-view").append(zoomControl.getContainer());
 const wayfinder = createWayfinder(map);
 
 const attribution =
