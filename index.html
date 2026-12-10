@@ -209,18 +209,7 @@
         </div>
       </header>
 
-      <main class="mx-auto flex w-full flex-1 flex-col gap-4">
-          <!-- <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar-tools">Hide tools</button> -->
-          <div id="sidebar-tools">
-          <section id="map-blend-section" class="sidebar-blend rounded-xl bg-white p-4 shadow-sm ring-1 ring-stone-200" aria-labelledby="map-blend-label">
-            <label id="map-blend-label" class="label" for="map-blend">Map blend</label>
-            <input id="map-blend" class="w-full accent-emerald-700" type="range" min="0" max="100" value="0" aria-valuetext="100% topographic, 0% aerial imagery" aria-describedby="blend-description">
-            <div id="blend-description" class="flex justify-between text-xs text-stone-500">
-              <span>Topographic</span><span>Aerial</span>
-            </div>
-            <p class="mt-1 text-xs text-stone-500">NGI aerial imagery; coverage and dates vary.</p>
-          </section>
-          <section id="map-settings-section" class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-stone-200" aria-labelledby="map-settings-toggle">
+          <section id="map-settings-section" class="p-4" aria-labelledby="map-settings-toggle">
           <details class="sidebar-section">
             <summary id="map-settings-toggle" class="map-settings-toggle" aria-label="Map settings" title="Map settings">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.5a2 2 0 0 1-1 1.73l-.15.08a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.73v-.5a2 2 0 0 1 1-1.73l.15-.08a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path></svg>
@@ -246,13 +235,25 @@
                 <option value="A3" selected>A3 portrait</option>
               </select>
             </div>
-            <label class="flex items-center gap-2 pb-2.5 text-sm text-stone-700">
+            <label class="flex items-center gap-2 pb-2.5 text-sm">
               <input id="sheet-index" type="checkbox" class="h-4 w-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600">
               Outline centre sheet
             </label>
             </div>
           </details>
-          <p id="map-status" class="mt-3 text-sm text-stone-600 data-[state=error]:text-red-700" role="status" aria-live="polite">Loading map sheets…</p>
+          </section>
+
+      <main class="mx-auto flex w-full flex-1 flex-col gap-4">
+          <!-- <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar-tools">Hide tools</button> -->
+          <div id="sidebar-tools">
+          <section id="map-blend-section" class="sidebar-blend rounded-xl bg-white p-4 shadow-sm ring-1 ring-stone-200" aria-labelledby="map-blend-label">
+            <label id="map-blend-label" class="label" for="map-blend">Map blend</label>
+            <input id="map-blend" class="w-full accent-emerald-700" type="range" min="0" max="100" value="0" aria-valuetext="100% topographic, 0% aerial imagery" aria-describedby="blend-description">
+            <div id="blend-description" class="flex justify-between text-xs text-stone-500">
+              <span>Topographic</span><span>Aerial</span>
+            </div>
+            <p class="mt-1 text-xs text-stone-500">NGI aerial imagery; coverage and dates vary.</p>
+            <p id="map-status" class="mt-3 text-sm text-stone-600 data-[state=error]:text-red-700" role="status" aria-live="polite">Loading map sheets…</p>
           </section>
           <section id="wayfinder-section" class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-stone-200" aria-labelledby="wayfinder-toggle">
           <details id="wayfinder" class="sidebar-section">
