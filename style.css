@@ -166,15 +166,12 @@
 
 #app-view .leaflet-control-zoom {
   display: flex;
-  position: absolute;
-  top: 72px;
-  right: 0;
-  z-index: 1100;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
   border: none;
   box-shadow: none;
+  z-index: auto;
 }
 
 #app-view .leaflet-control-zoom a {
@@ -458,17 +455,25 @@ header .header-subtitle {
     color: #ffffffa6;
 }
 
+#map-controls {
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1101;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
 #map-settings-section {
     width: fit-content;
-    position: absolute !important;
-    top: 0 !important;
-    right: 0;
-    margin: auto;
+    position: relative;
     border-radius: 0.75rem;
     background: black;
     border: none;
     color: white;
-    z-index: 1101;
+    z-index: 1;
     padding: 10px;
     max-height: 64px;
 }
