@@ -96,7 +96,7 @@ function renderQuota() {
     return;
   }
   const pillText = document.querySelector("#quota-pill-text");
-  pillText.textContent = `${quota.remaining} of ${quota.limit} left`;
+  pillText.textContent = `Download Quota Left: ${quota.remaining} of ${quota.limit}`;
   document.querySelector("#quota-pill").dataset.level =
     quota.remaining === 0 ? "empty" : quota.remaining <= 1 ? "low" : "ok";
   document.querySelector("#quota-detail").textContent =
