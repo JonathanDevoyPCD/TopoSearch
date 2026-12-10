@@ -126,7 +126,7 @@ document.addEventListener("toposearch:leg-view", (event) => {
   frameLocked = Boolean(frame);
   lockedFrameUsable = true;
   paperSelect.disabled = frameLocked;
-  clearFrameButton.disabled = frameLocked;
+  if (clearFrameButton) clearFrameButton.disabled = frameLocked;
   map.getContainer().classList.toggle("frame-locked", frameLocked);
   const position = frame ?? event.detail.leg?.draft ?? (event.detail.leg ? map.getCenter() : null);
   if (position) {
@@ -256,6 +256,7 @@ function formatMegabytes(bytes) {
 }
 
 function updateRaceMapButton() {
+  if (!raceMapButton) return;
   const race = fullMapsBase ? selectedSheet?.properties.race : null;
   raceMapButton.hidden = !race;
   raceWorldLink.hidden = !race;
@@ -276,13 +277,16 @@ function updateSelectedSheetDetails() {
   wayfinder.setMapFrameAvailable(Boolean(target));
   map.getContainer().classList.toggle("frame-mode", Boolean(target));
   const legSelected = Boolean(wayfinder.selectedLeg());
-  document.querySelector("#generic-print-hint").hidden = !legSelected;
+  const genericPrintHint = document.querySelector("#generic-print-hint");
+  if (genericPrintHint) genericPrintHint.hidden = !legSelected;
   updateRaceMapButton();
   if (!target) {
     selectedSheetElement.textContent = "No frame";
     selectedSheetNameElement.textContent = "Add a leg to create a map";
-    printButton.disabled = true;
-    printButton.title = "";
+    if (printButton) {
+      printButton.disabled = true;
+      printButton.title = "";
+    }
     return;
   }
   if (target.properties.custom) {
@@ -293,6 +297,7 @@ function updateSelectedSheetDetails() {
     selectedSheetElement.textContent = target.properties.s;
     selectedSheetNameElement.textContent = sheetName(target);
   }
+  if (!printButton) return;
   const pdfAvailable = isPdfAvailable(target);
   const outOfQuota = quotaRemaining() === 0;
   printButton.disabled =
@@ -477,7 +482,7 @@ function placeFrame(latlng) {
   );
 }
 
-clearFrameButton.addEventListener("click", () => {
+clearFrameButton?.addEventListener("click", () => {
   if (frameLocked) return;
   freeFrame = null;
   frameCenter = null;
@@ -1380,7 +1385,7 @@ function openPrintChoice(variant = null) {
     printChoice.showModal();
   }
 }
-printButton.addEventListener("click", () => openPrintChoice());
+printButton?.addEventListener("click", () => openPrintChoice());
 document.querySelector("#wayfinder-download-master").addEventListener("click", () => openPrintChoice("master"));
 document.querySelector("#wayfinder-download-blank").addEventListener("click", () => openPrintChoice("blank"));
 
@@ -1398,8 +1403,8 @@ printChoice.querySelector("form").addEventListener("submit", async (event) => {
     return;
   }
   printController = new AbortController();
-  printButton.disabled = true;
-  cancelPrintButton.hidden = false;
+  if (printButton) printButton.disabled = true;
+  if (cancelPrintButton) cancelPrintButton.hidden = false;
   legCancelPrintButton.hidden = !legPrint;
   const fileSheet = feature.properties.custom
     ? `FreeFrame_${Math.abs(frameCenter.lat).toFixed(3)}S_${frameCenter.lng.toFixed(3)}E`
@@ -1464,7 +1469,7 @@ printChoice.querySelector("form").addEventListener("submit", async (event) => {
   } finally {
     printController = null;
     printToken = null;
-    cancelPrintButton.hidden = true;
+    if (cancelPrintButton) cancelPrintButton.hidden = true;
     legCancelPrintButton.hidden = true;
     updateSelectedSheetDetails();
   }
@@ -1476,7 +1481,7 @@ function cancelPrint() {
     setStatus("Canceling PDF generation…");
   }
 }
-cancelPrintButton.addEventListener("click", cancelPrint);
+cancelPrintButton?.addEventListener("click", cancelPrint);
 legCancelPrintButton.addEventListener("click", cancelPrint);
 
 replaceTileLayer();
@@ -1486,6 +1491,6 @@ document.addEventListener("toposearch:signed-in", () => {
   map.invalidateSize();
   updateSelectedSheetDetails();
 });
-if (IS_GITHUB_PAGES && !PDF_WORKER_BASE_URL) {
+if (printButton && IS_GITHUB_PAGES && !PDF_WORKER_BASE_URL) {
   printButton.title = "Deploy the Cloudflare Worker and configure its URL to enable PDF downloads.";
 }
