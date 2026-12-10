@@ -76,3 +76,5 @@
     background: black;
   }
   ```
+
+  - [x] Separate Map Settings, WayFinder and Prints & Downloads into their own <section>

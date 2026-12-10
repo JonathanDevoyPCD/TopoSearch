@@ -221,8 +221,9 @@
             <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar-tools">Hide tools</button>
           </div>
           <div id="sidebar-tools">
+          <section aria-labelledby="map-settings-toggle">
           <details class="sidebar-section">
-            <summary>Map settings</summary>
+            <summary id="map-settings-toggle">Map settings</summary>
             <div class="sidebar-content">
             <div class="w-full sm:w-52">
               <label class="label" for="map-layer">Map layer</label>
@@ -250,6 +251,8 @@
             </label>
             </div>
           </details>
+          </section>
+          <section aria-labelledby="wayfinder-toggle">
           <details id="wayfinder" class="sidebar-section">
             <summary id="wayfinder-toggle">WayFinder</summary>
             <div id="wayfinder-panel" class="sidebar-content">
@@ -355,8 +358,10 @@
               <button id="wayfinder-retry" type="button" class="wayfinder-retry" hidden>Retry saving</button>
             </div>
           </details>
+          </section>
+          <section aria-labelledby="print-download-toggle">
           <details class="sidebar-section">
-            <summary>Print and download</summary>
+            <summary id="print-download-toggle">Print and download</summary>
             <div class="sidebar-content">
             <div class="flex flex-wrap items-center gap-2">
               <button class="btn-primary" id="print-map" type="button" disabled>
@@ -378,6 +383,7 @@
             <p class="mt-3 text-xs text-stone-500">PDFs are 1:50 000 at the frame centre when printed at actual size; scale varies slightly across the map. The inner outline is the printed map and the shaded border holds page details. Original race-map TIF files have separate print settings.</p>
             </div>
           </details>
+          </section>
           <p id="map-status" class="mt-3 text-sm text-stone-600 data-[state=error]:text-red-700" role="status" aria-live="polite">Loading map sheets…</p>
           </div>
         </section>

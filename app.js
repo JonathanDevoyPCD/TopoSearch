@@ -54,10 +54,10 @@ sidebarToggle.addEventListener("click", () => {
   sidebarToggle.setAttribute("aria-expanded", String(!sidebarTools.hidden));
   sidebarToggle.textContent = sidebarTools.hidden ? "Show tools" : "Hide tools";
 });
-document.querySelectorAll("#sidebar-tools > details").forEach((section) => {
+document.querySelectorAll("#sidebar-tools > section > details").forEach((section) => {
   section.addEventListener("toggle", () => {
     if (section.open) {
-      document.querySelectorAll("#sidebar-tools > details").forEach((other) => {
+      document.querySelectorAll("#sidebar-tools > section > details").forEach((other) => {
         if (other !== section) other.open = false;
       });
     }
