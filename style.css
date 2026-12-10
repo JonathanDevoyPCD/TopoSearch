@@ -139,6 +139,29 @@
   font-weight: 700;
 }
 
+.sidebar-section .map-settings-toggle {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  list-style: none;
+}
+
+.map-settings-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.map-settings-toggle:hover {
+  background: #f5f5f4;
+}
+
+.map-settings-toggle:focus-visible {
+  outline: 2px solid #1c1917;
+  outline-offset: 2px;
+}
+
 .sidebar-content {
   display: grid;
   gap: 10px;
