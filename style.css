@@ -444,11 +444,14 @@
 }
 
 #blend-description,
-#map-blend-section > p,
 #wayfinder-section .wayfinder-hint,
 #wayfinder-section .wayfinder-save-status,
 #wayfinder-section .wayfinder-footnote {
     color: #d6d3d1;
+}
+
+#map-status:not([data-state="error"]) {
+    display: none;
 }
 
 #map-blend-section #map-status[data-state="error"],
