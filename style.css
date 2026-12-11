@@ -111,12 +111,6 @@
   opacity: 0.5;
 }
 
-.sidebar-blend {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
 .sidebar-toggle {
   position: sticky;
   top: -1rem;
@@ -418,19 +412,57 @@
 
 /* New Styling */
 #sidebar-tools {
-    position: absolute;
-    z-index: 1001;
-    left: 10px;
-    top: 90px;
-    height: fit-content;
-    max-height: calc(100vh - 100px);
-    width: min(300px, calc(100vw - 20px));
-    overflow-y: auto;
-    padding: 2px;
+    display: contents;
 }
 
-#sidebar-tools > section + section {
-    margin-top: 8px;
+#map-blend-section,
+#wayfinder-section {
+    position: absolute;
+    z-index: 1001;
+    width: min(300px, calc(100vw - 20px));
+    border-radius: 0.75rem;
+    background: black;
+    color: white;
+}
+
+#map-blend-section {
+    top: 0;
+    left: 0;
+}
+
+#wayfinder-section {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    max-height: min(60vh, calc(100vh - 150px));
+    overflow-y: auto;
+}
+
+#map-blend-section .label,
+#wayfinder-section .sidebar-section > summary {
+    color: white;
+}
+
+#blend-description,
+#map-blend-section > p,
+#wayfinder-section .wayfinder-hint,
+#wayfinder-section .wayfinder-save-status,
+#wayfinder-section .wayfinder-footnote {
+    color: #d6d3d1;
+}
+
+#map-blend-section #map-status[data-state="error"],
+#wayfinder-section .wayfinder-save-status[data-error="true"],
+#wayfinder-section #wayfinder-print-status[data-state="error"] {
+    color: #fca5a5;
+}
+
+#wayfinder-section .wayfinder-back {
+    color: #6ee7b7;
+}
+
+#wayfinder-section .wayfinder-list li {
+    color: #1c1917;
 }
 
 header {
@@ -524,6 +556,13 @@ span#user-initials {
     color: white;
 }
 
+@media (max-width: 1120px) {
+  #map-blend-section {
+    top: 70px;
+    width: min(240px, calc(100vw - 86px));
+  }
+}
+
 @media (max-width: 768px) {
   header {
     right: 76px;
@@ -558,13 +597,5 @@ span#user-initials {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  #sidebar-tools {
-    position: fixed;
-    top: auto;
-    bottom: 10px;
-    width: calc(100vw - 20px);
-    max-height: 45vh;
   }
 }
