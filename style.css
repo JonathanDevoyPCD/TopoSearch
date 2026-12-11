@@ -142,6 +142,7 @@
 .sidebar-section .map-settings-toggle {
   display: flex;
   width: 44px;
+  min-width: 44px;
   height: 44px;
   margin-left: auto;
   align-items: center;
@@ -471,6 +472,21 @@ header .header-subtitle {
     flex-direction: column;
     align-items: flex-end;
     gap: 10px;
+    background: black;
+    padding: 5px;
+    border-radius: 0.75rem;
+}
+
+span#quota-pill {
+    border-radius: 0.75rem;
+}
+
+button#user-menu-button {
+    border-radius: 0.75rem;
+}
+
+span#user-initials {
+    border-radius: 0.75rem;
 }
 
 #map-settings-section > details {
