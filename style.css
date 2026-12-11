@@ -11,7 +11,7 @@
 #wayfinder-add-race,
 #wayfinder-race-submit {
   background-color: var(--accent-color);
-  color: #000;
+  color: #fff;
 }
 
 #wayfinder-add-race:hover,
