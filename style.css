@@ -20,7 +20,45 @@
 }
 
 #map-blend {
-  accent-color: var(--accent-color);
+  appearance: none;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+#map-blend::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: white;
+}
+
+#map-blend::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: white;
+}
+
+#map-blend::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent-color);
+}
+
+#map-blend::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent-color);
+}
+
+#map-blend:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
 }
 
 #print-choice::backdrop,
