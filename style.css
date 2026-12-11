@@ -4,6 +4,25 @@
   display: none !important;
 }
 
+:root {
+  --accent-color: #fc4c02;
+}
+
+#wayfinder-add-race,
+#wayfinder-race-submit {
+  background-color: var(--accent-color);
+  color: #000;
+}
+
+#wayfinder-add-race:hover,
+#wayfinder-race-submit:hover {
+  background-color: #e64402;
+}
+
+#map-blend {
+  accent-color: var(--accent-color);
+}
+
 #print-choice::backdrop,
 #wayfinder-race-dialog::backdrop,
 #wayfinder-leg-dialog::backdrop,
