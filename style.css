@@ -415,17 +415,21 @@
     display: contents;
 }
 
-#map-blend-section,
+#map-blend-container,
 #wayfinder-section {
     position: absolute;
     z-index: 1001;
     width: min(300px, calc(100vw - 20px));
+}
+
+#map-blend-section,
+#wayfinder-section {
     border-radius: 0.75rem;
     background: black;
     color: white;
 }
 
-#map-blend-section {
+#map-blend-container {
     top: 0;
     left: 0;
 }
@@ -454,7 +458,14 @@
     display: none;
 }
 
-#map-blend-section #map-status[data-state="error"],
+#map-status[data-state="error"] {
+    margin-top: 8px;
+    padding: 12px;
+    border-radius: 0.75rem;
+    background: black;
+    color: #fca5a5;
+}
+
 #wayfinder-section .wayfinder-save-status[data-error="true"],
 #wayfinder-section #wayfinder-print-status[data-state="error"] {
     color: #fca5a5;
@@ -560,7 +571,7 @@ span#user-initials {
 }
 
 @media (max-width: 1120px) {
-  #map-blend-section {
+  #map-blend-container {
     top: 70px;
     width: min(240px, calc(100vw - 86px));
   }
