@@ -264,17 +264,19 @@
             <div id="wayfinder-panel" class="sidebar-content">
               <select id="wayfinder-view" hidden aria-label="Selected WayFinder map"></select>
               <div id="wayfinder-home">
-                <button id="wayfinder-add-race" class="btn-primary w-full" type="button">Create Race</button>
+                <button id="wayfinder-add-race" class="btn-primary w-full" type="button"><span aria-hidden="true">+</span> Create Race</button>
                 <div id="wayfinder-race-library" hidden>
                   <h3>My races</h3>
                   <ul id="wayfinder-race-list" class="wayfinder-leg-list"></ul>
                 </div>
               </div>
               <div id="wayfinder-race" hidden>
-                <button id="wayfinder-races-back" class="wayfinder-back" type="button">← Back to races</button>
-                <h3 id="wayfinder-race-name"></h3>
+                <div class="wayfinder-heading">
+                  <button id="wayfinder-races-back" class="wayfinder-back" type="button">← Back to races</button>
+                  <h3 id="wayfinder-race-name"></h3>
+                  <button id="wayfinder-edit-race" type="button" class="wayfinder-icon-button" aria-label="Edit race details" title="Edit race details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg></button>
+                </div>
                 <p id="wayfinder-race-distance-label" class="wayfinder-footnote"></p>
-                <button id="wayfinder-edit-race" type="button" class="btn-secondary">Edit race details</button>
                 <button id="wayfinder-master" class="btn-primary w-full" type="button">Create Map</button>
               </div>
               <div id="wayfinder-maps" hidden>
@@ -284,35 +286,35 @@
                 <button id="wayfinder-add-leg" type="button">Add Leg</button>
               </div>
               <div id="wayfinder-editor" class="sidebar-content" hidden>
-              <button id="wayfinder-back" class="wayfinder-back" type="button">← Back to race maps</button>
-              <h3 id="wayfinder-editor-title"></h3>
-              <div class="wayfinder-leg-actions">
-                <button id="wayfinder-edit-leg" type="button" hidden>Edit leg</button>
-                <button id="wayfinder-delete-leg" type="button" hidden>Delete leg</button>
+              <div class="wayfinder-heading">
+                <button id="wayfinder-back" class="wayfinder-back" type="button">← Back to race maps</button>
+                <h3 id="wayfinder-editor-title"></h3>
+                <div class="wayfinder-leg-actions">
+                  <button id="wayfinder-edit-leg" class="wayfinder-icon-button" type="button" aria-label="Edit leg" title="Edit leg" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg></button>
+                  <button id="wayfinder-delete-leg" type="button" hidden>Delete leg</button>
+                </div>
               </div>
-              <p id="wayfinder-view-description" class="wayfinder-hint"></p>
               <div id="wayfinder-leg-map-controls" class="wayfinder-leg-map-controls" hidden>
                 <button id="wayfinder-frame-toggle" type="button" aria-pressed="false">
                   <svg id="wayfinder-unlocked-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.7-1.5"></path></svg>
                   <svg id="wayfinder-locked-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
                   <span id="wayfinder-frame-toggle-text">Lock map selection</span>
                 </button>
-                <p id="wayfinder-frame-status" class="wayfinder-footnote"></p>
-                <button id="wayfinder-download-master" type="button">Download Master PDF</button>
-                <button id="wayfinder-download-blank" type="button">Download Blank PDF</button>
+                <button id="wayfinder-download-master" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"></path></svg> Master PDF</button>
+                <button id="wayfinder-download-blank" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"></path></svg> Blank PDF</button>
                 <button id="wayfinder-cancel-print" type="button" hidden>Cancel download</button>
+                <p id="wayfinder-frame-status" class="wayfinder-footnote"></p>
                 <p id="wayfinder-print-status" class="wayfinder-footnote" aria-live="polite"></p>
-                <p class="wayfinder-footnote">The matching Master and Blank PDFs share one generation while this frame and imagery settings stay unchanged.</p>
               </div>
               <div id="wayfinder-tools" class="wayfinder-tools" role="group" aria-label="WayFinder tools">
-                <button type="button" data-wayfinder-tool="pan" aria-pressed="true">Frame / pan</button>
+                <button type="button" data-wayfinder-tool="pan" aria-pressed="true" aria-label="Frame / pan" title="Frame / pan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"></path></svg></button>
                 <button type="button" data-wayfinder-tool="cp" aria-pressed="false">CP</button>
                 <button type="button" data-wayfinder-tool="ta" aria-pressed="false">TA</button>
                 <button type="button" data-wayfinder-tool="start" aria-pressed="false">Start</button>
                 <button type="button" data-wayfinder-tool="finish" aria-pressed="false">Finish</button>
                 <button type="button" data-wayfinder-tool="label" aria-pressed="false">Label</button>
-                <button type="button" data-wayfinder-tool="highlight" aria-pressed="false">Highlighter</button>
-                <button type="button" data-wayfinder-tool="pen" aria-pressed="false">Pen</button>
+                <button type="button" data-wayfinder-tool="highlight" aria-pressed="false" aria-label="Highlighter" title="Highlighter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 8-8 4 4-8 8M9 11l4 4-5 5H4v-4zM3 21h9"></path></svg></button>
+                <button type="button" data-wayfinder-tool="pen" aria-pressed="false" aria-label="Pen" title="Pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg></button>
               </div>
               <div id="wayfinder-highlight-options" hidden>
                 <label class="wayfinder-color" for="wayfinder-color">Highlighter color
@@ -353,12 +355,19 @@
                 </div>
               </div>
               <p id="wayfinder-hint" class="wayfinder-hint">Choose a tool, then mark the map.</p>
+              <div class="wayfinder-extra">
               <details class="wayfinder-markings">
                 <summary>Markings <span id="wayfinder-count">0</span></summary>
                 <p id="wayfinder-list-hint" class="wayfinder-footnote"></p>
                 <ul id="wayfinder-list" class="wayfinder-list"></ul>
               </details>
-              <p class="wayfinder-footnote">Only markings inside the printed map outline appear in the PDF.</p>
+              <details class="wayfinder-info">
+                <summary>Map and PDF info</summary>
+                <p id="wayfinder-view-description" class="wayfinder-hint"></p>
+                <p class="wayfinder-footnote">Only markings inside the printed map outline appear in the PDF.</p>
+                <p class="wayfinder-footnote">The matching Master and Blank PDFs share one generation while this frame and imagery settings stay unchanged.</p>
+              </details>
+              </div>
               </div>
               <p id="wayfinder-save-status" class="wayfinder-save-status" role="status" aria-live="polite"></p>
               <button id="wayfinder-retry" type="button" class="wayfinder-retry" hidden>Retry saving</button>

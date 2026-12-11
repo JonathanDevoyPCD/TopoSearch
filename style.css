@@ -499,6 +499,146 @@
     overflow-y: auto;
 }
 
+#wayfinder-section:has(#wayfinder[open]) {
+    width: min(600px, calc(100vw - 20px));
+}
+
+#wayfinder-section:has(#wayfinder-editor:not([hidden])) {
+    width: min(920px, calc(100vw - 20px));
+}
+
+#wayfinder-section .sidebar-content {
+    gap: 8px;
+    padding-top: 8px;
+}
+
+.wayfinder-heading,
+#wayfinder-section .wayfinder-leg-map-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.wayfinder-heading h3 {
+    flex: 1 1 180px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#wayfinder-section .wayfinder-leg-map-controls {
+    margin-top: 0;
+}
+
+#wayfinder-section .wayfinder-leg-map-controls > p {
+    flex: 1 1 230px;
+}
+
+#wayfinder-section p:empty {
+    display: none;
+}
+
+#wayfinder-section button {
+    min-height: 44px;
+}
+
+#wayfinder-section .wayfinder-back {
+    color: #fff;
+    padding: 4px 8px 4px 0;
+}
+
+#wayfinder-section .wayfinder-icon-button,
+#wayfinder-section .wayfinder-tools button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+}
+
+#wayfinder-section .wayfinder-icon-button {
+    padding: 8px;
+    border: 1px solid #a8a29e;
+    border-radius: 7px;
+}
+
+#wayfinder-section svg:not(#wayfinder-unlocked-icon):not(#wayfinder-locked-icon) {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+#wayfinder-download-master,
+#wayfinder-download-blank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+#wayfinder-section .wayfinder-tools button[aria-pressed="true"] {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: #000;
+}
+
+#wayfinder-section button:focus-visible,
+#wayfinder-section summary:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+#wayfinder-section #wayfinder-frame-toggle {
+    border-color: #a8a29e;
+    background: #292524;
+    color: white;
+}
+
+#wayfinder-section #wayfinder-frame-toggle[data-locked="true"] {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: black;
+}
+
+#wayfinder-highlight-options:not([hidden]),
+#wayfinder-pen-options:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 6px 12px;
+}
+
+#wayfinder-section .wayfinder-color {
+    margin-top: 0;
+}
+
+#wayfinder-section .wayfinder-color-input {
+    width: 80px;
+}
+
+#wayfinder-section .wayfinder-toggle-row {
+    margin-top: 0;
+}
+
+.wayfinder-info summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.wayfinder-extra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+}
+
+.wayfinder-extra details[open] {
+    flex-basis: 100%;
+}
+
+#wayfinder-section .wayfinder-leg-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+}
+
 #map-blend-section .label,
 #wayfinder-section .sidebar-section > summary {
     color: white;
@@ -526,10 +666,6 @@
 #wayfinder-section .wayfinder-save-status[data-error="true"],
 #wayfinder-section #wayfinder-print-status[data-state="error"] {
     color: #fca5a5;
-}
-
-#wayfinder-section .wayfinder-back {
-    color: #6ee7b7;
 }
 
 #wayfinder-section .wayfinder-list li {
