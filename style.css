@@ -176,16 +176,17 @@
 
 #app-view .leaflet-control-zoom a {
   display: flex;
-  box-sizing: border-box;
-  width: 64px;
-  height: 64px;
-  padding: 10px;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
   align-items: center;
   justify-content: center;
-  border: none;
-  border-radius: 0.75rem;
-  background: black;
+  border-radius: 8px;
+  list-style: none;
   color: white;
+  box-sizing: border-box;
+  border: none;
+  background: black;
 }
 
 #app-view .leaflet-control-zoom a:hover {
@@ -473,12 +474,21 @@ header .header-subtitle {
 }
 
 #map-settings-section > details {
-    position: relative;
-    border-radius: 0.75rem;
-    background: black;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    list-style: none;
     color: white;
-    z-index: 1;
+    box-sizing: border-box;
     padding: 10px;
+    border: none;
+    background: black;
+    position: relative;
+    z-index: 1;
 }
 
 #map-settings-section .sidebar-content {
