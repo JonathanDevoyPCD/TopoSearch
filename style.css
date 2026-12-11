@@ -463,19 +463,22 @@ header .header-subtitle {
     z-index: 1101;
     flex-direction: column;
     align-items: flex-end;
-    gap: 10px;
 }
 
 #map-settings-section {
-    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+#map-settings-section > details {
     position: relative;
     border-radius: 0.75rem;
     background: black;
-    border: none;
     color: white;
     z-index: 1;
     padding: 10px;
-    max-height: 64px;
 }
 
 #map-settings-section .sidebar-content {

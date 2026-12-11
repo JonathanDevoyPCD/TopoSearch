@@ -73,7 +73,7 @@ const map = L.map("map", {
   zoomControl: false
 });
 const zoomControl = L.control.zoom({ position: "topright" }).addTo(map);
-document.querySelector("#map-controls").append(zoomControl.getContainer());
+document.querySelector("#map-settings-section").append(zoomControl.getContainer());
 const wayfinder = createWayfinder(map);
 
 const attribution =
