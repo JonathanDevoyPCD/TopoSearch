@@ -632,10 +632,11 @@ export function createWayfinder(map) {
     const next = [...markings, marking];
     if (!validateWayfinderMarkings(next)) {
       setSaveStatus("WayFinder limit reached. Delete markings or shorten a highlight.", true);
-      return;
+      return false;
     }
     markings = next;
     changed();
+    return true;
   }
 
   function place(latlng) {
@@ -670,9 +671,11 @@ export function createWayfinder(map) {
       renderPenDraft();
     } else if (WAYFINDER_POINT_TYPES.includes(mode)) {
       const type = mode;
-      nameMarking({ type, name: nextName(type) }, (details) => add({
-        id: crypto.randomUUID(), type, ...details, lat: latlng.lat, lng: latlng.lng
-      }));
+      nameMarking({ type, name: nextName(type) }, (details) => {
+        if (add({ id: crypto.randomUUID(), type, ...details, lat: latlng.lat, lng: latlng.lng })) {
+          setMode("pan");
+        }
+      });
     }
   }
 
@@ -927,8 +930,11 @@ export function createWayfinder(map) {
         return;
       }
     }
-    if (event.key === "Escape" && !dialog.open && !legDialog.open && mode !== "pan") {
+    if (event.key === "Escape" && mode !== "pan") {
       setMode("pan");
+      if (dialog.open) {
+        dialog.close();
+      }
     }
   }, true);
   container.addEventListener("pointermove", (event) => {
